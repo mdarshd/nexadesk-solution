@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NexaDesk Solutions (demo) - IT Support, Help Desk, Service Desk, Hardware and Software Support, IT Infrastructure, Office Administration, Business Support and IT Asset Management in Kumbakonam, Tamil Nadu." />
+  <meta name="theme-color" content="#0a1f44" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1f44'/%3E%3Cpath d='M9 22V10l14 12V10' fill='none' stroke='%2322d3ee' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <title>NexaDesk Solutions | IT Support &amp; Business Services in Kumbakonam</title>
+
+  <style>
+    :root {
+      --navy-950: #061530;
+      --navy-900: #0a1f44;
+      --navy-800: #112d5e;
+      --navy-700: #1a3f7a;
+      --navy-100: #e6ecf6;
+      --navy-50: #f3f6fb;
+      --cyan-400: #22d3ee;
+      --cyan-500: #06b6d4;
+      --cyan-600: #0891b2;
+      --white: #ffffff;
+      --text: #1e293b;
+      --muted: #5b6b82;
+      --border: #dbe3ef;
+      --danger: #b91c1c;
+      --success: #047857;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(10, 31, 68, 0.08);
+      --shadow-lg: 0 24px 60px rgba(10, 31, 68, 0.18);
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+    img, svg { display: block; max-width: 100%; }
+    h1, h2, h3, h4 { color: var(--navy-900); line-height: 1.2; margin: 0 0 0.5em; letter-spacing: -0.01em; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); font-weight: 800; }
+    h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 800; }
+    h3 { font-size: 1.15rem; font-weight: 700; }
+    p { margin: 0 0 1em; }
+    a { color: var(--cyan-600); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--cyan-400);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .container { width: min(1180px, 92%); margin-inline: auto; }
+    section { padding: clamp(64px, 9vw, 110px) 0; scroll-margin-top: 80px; }
+    .section-alt { background: var(--navy-50); }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan-600);
+      margin-bottom: 0.75rem;
+    }
+    .lead { font-size: 1.12rem; color: var(--muted); max-width: 680px; }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 3.2rem; }
+    .section-head .lead { margin-inline: auto; }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; z-index: 1000;
+      background: var(--navy-900); color: var(--white); padding: 10px 16px; border-radius: 8px;
+    }
+    .skip-link:focus { left: 12px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.85rem 1.5rem; border-radius: 999px; font-weight: 700; font-size: 0.98rem;
+      border: 2px solid transparent; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      text-decoration: none; font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-2px); text-decoration: none; }
+    .btn-primary { background: var(--cyan-400); color: var(--navy-950); box-shadow: 0 8px 22px rgba(34, 211, 238, 0.35); }
+    .btn-primary:hover { background: #67e8f9; }
+    .btn-outline { background: transparent; color: var(--white); border-color: rgba(255,255,255,0.5); }
+    .btn-outline:hover { border-color: var(--cyan-400); color: var(--cyan-400); }
+    .btn-navy { background: var(--navy-900); color: var(--white); }
+    .btn-navy:hover { background: var(--navy-800); }
+    .btn-cyan-outline { background: transparent; color: var(--navy-900); border-color: var(--cyan-500); }
+    .btn-cyan-outline:hover { background: rgba(34, 211, 238, 0.12); }
+    .icon { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: fixed; inset: 0 0 auto 0; z-index: 100;
+      background: rgba(6, 21, 48, 0.0);
+      transition: background .3s ease, box-shadow .3s ease, padding .3s ease;
+      padding: 18px 0;
+    }
+    .site-header.scrolled {
+      background: rgba(6, 21, 48, 0.94);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 6px 30px rgba(0,0,0,0.25);
+      padding: 12px 0;
+    }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 800; font-size: 1.15rem; }
+    .brand:hover { text-decoration: none; }
+    .brand span { color: var(--cyan-400); }
+    .brand-logo { width: 36px; height: 36px; }
+    .primary-nav ul { list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; }
+    .primary-nav a {
+      color: rgba(255,255,255,0.85); font-size: 0.93rem; font-weight: 600;
+      padding: 8px 12px; border-radius: 8px; transition: color .2s, background .2s;
+    }
+    .primary-nav a:hover, .primary-nav a.active { color: var(--cyan-400); text-decoration: none; background: rgba(255,255,255,0.05); }
+    .nav-cta { margin-left: 12px; padding: 0.6rem 1.1rem !important; font-size: 0.92rem; }
+    .menu-toggle {
+      display: none; background: transparent; border: 0; cursor: pointer; width: 44px; height: 44px;
+      padding: 10px; flex-direction: column; justify-content: center; gap: 5px;
+    }
+    .menu-toggle span { display: block; height: 2px; background: var(--white); border-radius: 2px; transition: transform .3s, opacity .3s; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; min-height: 100vh; display: flex; align-items: center;
+      padding: 140px 0 90px; color: var(--white);
+      background:
+        radial-gradient(900px 500px at 85% 10%, rgba(34,211,238,0.22), transparent 60%),
+        radial-gradient(700px 500px at 0% 100%, rgba(26,63,122,0.9), transparent 60%),
+        linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
+      overflow: hidden;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 48px 48px; mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+    .hero .eyebrow { color: var(--cyan-400); background: rgba(34,211,238,0.1); padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(34,211,238,0.3); }
+    .hero h1 span { color: var(--cyan-400); }
+    .hero .lead { color: rgba(255,255,255,0.8); margin-bottom: 2rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 2.5rem; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .stat { border-left: 2px solid var(--cyan-400); padding-left: 14px; }
+    .stat strong { display: block; font-size: 1.5rem; color: var(--white); }
+    .stat span { font-size: 0.85rem; color: rgba(255,255,255,0.72); }
+    .hero-illustration { position: relative; }
+    .hero-illustration svg { width: 100%; height: auto; filter: drop-shadow(0 30px 60px rgba(0,0,0,0.35)); animation: float 6s ease-in-out infinite; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    .pulse { animation: pulse 2.4s ease-in-out infinite; transform-origin: center; }
+    @keyframes pulse { 0%,100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+    /* ---------- Overview / About ---------- */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .about-points { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 14px; }
+    .about-points li { display: flex; gap: 12px; align-items: flex-start; }
+    .about-points .icon { color: var(--cyan-600); margin-top: 2px; }
+    .address-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+    }
+    .address-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(var(--cyan-400), var(--navy-700)); }
+    .address-card h3 { display: flex; align-items: center; gap: 10px; }
+    .address-card address { font-style: normal; color: var(--muted); margin-bottom: 1rem; }
+    .address-card .meta { display: grid; gap: 10px; font-size: 0.97rem; }
+    .address-card .meta a { font-weight: 700; color: var(--navy-900); }
+
+    /* ---------- Cards ---------- */
+    .grid { display: grid; gap: 24px; }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .card {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px; box-shadow: var(--shadow);
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+      position: relative;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: rgba(34,211,238,0.5); }
+    .icon-badge {
+      width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700)); color: var(--cyan-400);
+      margin-bottom: 18px; box-shadow: 0 8px 18px rgba(10,31,68,0.25);
+    }
+    .icon-badge .icon { width: 26px; height: 26px; }
+    .card p { color: var(--muted); font-size: 0.97rem; margin: 0; }
+    .card .more { display: inline-flex; margin-top: 16px; font-weight: 700; font-size: 0.92rem; color: var(--cyan-600); }
+
+    .service-card .tag { position: absolute; top: 22px; right: 22px; font-size: 0.72rem; font-weight: 700; color: var(--cyan-600); letter-spacing: 0.08em; }
+    .checklist { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+    .checklist li { display: flex; gap: 10px; color: var(--text); font-size: 0.97rem; }
+    .checklist .icon { width: 20px; height: 20px; color: var(--cyan-600); margin-top: 3px; stroke-width: 2.4; }
+
+    /* ---------- Process ---------- */
+    .process { position: relative; }
+    .process-line { position: absolute; top: 34px; left: 12%; right: 12%; height: 2px; background: linear-gradient(90deg, var(--cyan-400), var(--navy-700)); opacity: 0.35; }
+    .step { text-align: center; position: relative; z-index: 1; }
+    .step-num {
+      width: 68px; height: 68px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--white); border: 2px solid var(--cyan-400); color: var(--navy-900); font-weight: 800; font-size: 1.1rem;
+      box-shadow: 0 0 0 8px rgba(34,211,238,0.12);
+    }
+    .step p { color: var(--muted); font-size: 0.97rem; }
+
+    /* ---------- FAQ ---------- */
+    .faq { max-width: 860px; margin: 0 auto; display: grid; gap: 14px; }
+    details {
+      background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 0; overflow: hidden;
+      transition: border-color .25s, box-shadow .25s;
+    }
+    details[open] { border-color: var(--cyan-400); box-shadow: var(--shadow); }
+    summary {
+      cursor: pointer; list-style: none; padding: 20px 24px; font-weight: 700; color: var(--navy-900);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary .chev { width: 22px; height: 22px; transition: transform .3s; color: var(--cyan-600); flex-shrink: 0; }
+    details[open] summary .chev { transform: rotate(180deg); }
+    details .answer { padding: 0 24px 22px; color: var(--muted); margin: 0; }
+
+    /* ---------- Why / Business ---------- */
+    .why-card .icon-badge { background: linear-gradient(135deg, var(--cyan-500), var(--cyan-400)); color: var(--navy-950); }
+    .business-card { border-left: 4px solid var(--cyan-400); }
+    .business-card h3 { margin-top: 4px; }
+
+    /* ---------- Careers ---------- */
+    .job { display: flex; flex-direction: column; gap: 12px; }
+    .job-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: var(--navy-100); color: var(--navy-800); }
+    .pill.cyan { background: rgba(34,211,238,0.15); color: var(--navy-900); }
+    .job p { color: var(--muted); font-size: 0.97rem; flex: 1; margin: 0; }
+    .job .btn { align-self: flex-start; }
+
+    /* ---------- Contact ---------- */
+    .contact-wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: start; }
+    .contact-info { display: grid; gap: 16px; margin-top: 28px; }
+    .info-item { display: flex; gap: 16px; align-items: flex-start; padding: 18px; border-radius: 14px; background: var(--white); border: 1px solid var(--border); }
+    .info-item .icon-badge { margin: 0; width: 46px; height: 46px; border-radius: 12px; }
+    .info-item .icon-badge .icon { width: 22px; height: 22px; }
+    .info-item strong { display: block; color: var(--navy-900); }
+    .info-item span, .info-item a { color: var(--muted); font-size: 0.96rem; }
+    .info-item a { color: var(--navy-900); font-weight: 600; }
+
+    .form-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: clamp(24px, 4vw, 40px);
+      box-shadow: var(--shadow-lg);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-weight: 600; font-size: 0.93rem; color: var(--navy-900); }
+    label .req { color: var(--danger); }
+    input, select, textarea {
+      font: inherit; font-size: 0.98rem; color: var(--text); background: var(--navy-50);
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 14px; width: 100%;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--cyan-500); box-shadow: 0 0 0 4px rgba(34,211,238,0.2); background: var(--white); }
+    input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--danger); background: #fef2f2; }
+    textarea { min-height: 130px; resize: vertical; }
+    .error { color: var(--danger); font-size: 0.85rem; min-height: 1.2em; font-weight: 500; }
+    .form-note { font-size: 0.85rem; color: var(--muted); margin: 6px 0 0; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 8px; }
+    .form-actions .btn { min-width: 200px; }
+    .success-box {
+      display: none; background: #ecfdf5; border: 1px solid #a7f3d0; color: var(--success);
+      border-radius: 14px; padding: 20px 22px; margin-top: 20px;
+    }
+    .success-box.show { display: block; animation: fadeUp .5s ease; }
+    .success-box strong { display: block; margin-bottom: 4px; color: #065f46; }
+    .success-box p { margin: 0; color: #065f46; font-size: 0.95rem; }
+
+    /* ---------- Footer ---------- */
+    footer { background: var(--navy-950); color: rgba(255,255,255,0.75); padding: 72px 0 28px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 40px; }
+    footer h4 { color: var(--white); font-size: 1rem; margin-bottom: 14px; }
+    footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    footer a { color: rgba(255,255,255,0.75); }
+    footer a:hover { color: var(--cyan-400); }
+    footer address { font-style: normal; font-size: 0.95rem; line-height: 1.7; }
+    .footer-brand p { font-size: 0.95rem; margin-top: 14px; max-width: 320px; }
+    .footer-bottom {
+      margin-top: 52px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.88rem;
+    }
+    .demo-badge { color: var(--cyan-400); font-weight: 600; }
+    .to-top { position: fixed; right: 22px; bottom: 22px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--cyan-400); color: var(--navy-950); cursor: pointer; display: grid; place-items: center; box-shadow: 0 10px 25px rgba(34,211,238,0.4); opacity: 0; transform: translateY(12px); transition: opacity .3s, transform .3s; z-index: 90; pointer-events: none; }
+    .to-top.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    /* ---------- Reveal animations ---------- */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    .reveal[data-delay="1"] { transition-delay: .08s; }
+    .reveal[data-delay="2"] { transition-delay: .16s; }
+    .reveal[data-delay="3"] { transition-delay: .24s; }
+    .reveal[data-delay="4"] { transition-delay: .32s; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1080px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 960px) {
+      .menu-toggle { display: flex; }
+      .primary-nav {
+        position: fixed; inset: 0 0 0 auto; width: min(340px, 86%); height: 100vh;
+        background: var(--navy-950); padding: 110px 24px 40px; transform: translateX(100%);
+        transition: transform .4s ease; box-shadow: -20px 0 60px rgba(0,0,0,0.4); overflow-y: auto;
+        display: flex; flex-direction: column; justify-content: flex-start;
+      }
+      .primary-nav.open { transform: translateX(0); }
+      .primary-nav ul { flex-direction: column; gap: 4px; }
+      .primary-nav a { display: block; font-size: 1.05rem; padding: 12px 14px; }
+      .nav-cta { margin: 24px 0 0 !important; width: 100%; }
+      .hero-grid, .split, .contact-wrap { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+      .hero-illustration { max-width: 520px; margin: 0 auto; width: 100%; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .process-line { display: none; }
+      .process-grid { grid-template-columns: repeat(2, 1fr) !important; row-gap: 40px; }
+    }
+    @media (max-width: 640px) {
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: 1fr; gap: 14px; }
+      .process-grid { grid-template-columns: 1fr !important; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+      .form-actions .btn { width: 100%; }
+      .to-top { right: 14px; bottom: 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Inline SVG icon sprite (no external requests) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 14v3a2 2 0 0 1-2 2h-2v-6h2a2 2 0 0 1 2 1Z"/><path d="M3 14v3a2 2 0 0 0 2 2h2v-6H5a2 2 0 0 0-2 1Z"/><path d="M12 21h-2"/></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></symbol>
+      <symbol id="i-network" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-2h14v2"/></symbol>
+      <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+      <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="NexaDesk Solutions home">
+        <svg class="brand-logo" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#22d3ee"/>
+          <path d="M11 27V9l14 18V9" fill="none" stroke="#0a1f44" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>NexaDesk<span> Solutions</span></div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open main menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#it-solutions">IT Solutions</a></li>
+          <li><a href="#business-support">Business Support</a></li>
+          <li><a href="#careers">Careers</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <a class="btn btn-primary nav-cta" href="#contact">Get Support</a>
+        </ul>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home" style="padding-top:150px;">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <h1><span>Smarter IT</span><br /><span>Calmer Operations.</span></h1>
+          <p class="lead">NexaDesk Solutions keeps your team productive with responsive IT support, structured service desk management, dependable infrastructure, and practical business support.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Request Support <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-outline" href="#services">Explore Services</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>1000+</strong><span>Tickets resolved monthly</span></div>
+            <div class="stat"><strong>98%</strong><span>Client satisfaction</span></div>
+            <div class="stat"><strong>&lt; 2 hrs</strong><span>Average first response</span></div>
+          </div>
+        </div>
+
+        <div class="hero-illustration reveal" data-delay="2" aria-hidden="true">
+          <svg viewBox="0 0 560 460" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1a3f7a"/>
+                <stop offset="1" stop-color="#112d5e"/>
+              </linearGradient>
+              <linearGradient id="cyanGlow" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#22d3ee" stop-opacity="0.2"/>
+                <stop offset="1" stop-color="#22d3ee" stop-opacity="0.9"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="280" cy="420" rx="230" ry="18" fill="#000" opacity="0.25"/>
+            <rect x="110" y="40" width="340" height="230" rx="18" fill="#0f2b57" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="2"/>
+            <rect x="126" y="56" width="308" height="198" rx="10" fill="url(#screen)"/>
+            <rect x="146" y="78" width="120" height="12" rx="6" fill="#22d3ee" opacity="0.85"/>
+            <rect x="146" y="102" width="200" height="8" rx="4" fill="#ffffff" opacity="0.25"/>
+            <rect x="146" y="122" width="170" height="8" rx="4" fill="#ffffff" opacity="0.18"/>
+            <rect x="146" y="150" width="268" height="84" rx="10" fill="#0a1f44" stroke="#22d3ee" stroke-opacity="0.3"/>
+            <circle cx="170" cy="180" r="10" fill="#22d3ee"/>
+            <path d="m165 180 3 3 6-6" stroke="#0a1f44" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <rect x="192" y="174" width="150" height="8" rx="4" fill="#ffffff" opacity="0.4"/>
+            <rect x="192" y="192" width="110" height="7" rx="3.5" fill="#ffffff" opacity="0.2"/>
+            <rect x="146" y="250" width="80" height="18" rx="9" fill="#22d3ee" opacity="0.9"/>
+            <rect x="236" y="250" width="80" height="18" rx="9" fill="none" stroke="#22d3ee" opacity="0.5"/>
+            <rect x="250" y="270" width="60" height="12" fill="#1a3f7a"/>
+            <path d="M200 282h160l30 110H170Z" fill="#0f2b57" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="2"/>
+            <rect x="210" y="300" width="140" height="6" rx="3" fill="#22d3ee" opacity="0.4"/>
+            <rect x="60" y="330" width="170" height="60" rx="5" fill="#ffffff" opacity="0.96"/>
+            <rect x="60" y="330" width="170" height="60" rx="5" fill="none" stroke="#dbe3ef"/>
+            <circle cx="88" cy="360" r="14" fill="#e6ecf6"/>
+            <path d="m82 360 4 4 8-8" stroke="#0891b2" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <rect x="112" y="352" width="100" height="7" rx="3.5" fill="#1a3f7a"/>
+            <rect x="112" y="368" width="70" height="6" rx="3" fill="#94a3b8"/>
+            <g class="pulse">
+              <rect x="380" y="290" width="150" height="62" rx="12" fill="#22d3ee"/>
+              <rect x="396" y="308" width="70" height="8" rx="4" fill="#0a1f44"/>
+              <rect x="396" y="324" width="110" height="6" rx="3" fill="#0a1f44" opacity="0.6"/>
+            </g>
+            <circle cx="470" cy="90" r="30" fill="#22d3ee" opacity="0.15"/>
+            <circle cx="470" cy="90" r="16" fill="none" stroke="#22d3ee" stroke-width="3"/>
+            <path d="M470 60v-10M470 130v10M440 90h-10M500 90h10" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT / OVERVIEW ================= -->
+    <section id="about">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow">About NexaDesk</span>
+          <h2>A dependable IT partner for growing organisations</h2>
+          <p class="lead">NexaDesk Solutions is a fictional demo company that showcases a full-service IT and business support partner. We combine responsive help desk operations with structured service management and thoughtful infrastructure care.</p>
+          <ul class="about-points">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Structured ticketing with clear priorities and status updates</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Local presence in Kumbakonam with responsive on-site support</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Security, backups, and asset tracking built into every plan</span></li>
+          </ul>
+        </div>
+        <div class="address-card reveal" data-delay="2">
+          <h3><svg class="icon" style="color:var(--cyan-600)" aria-hidden="true"><use href="#i-pin"/></svg> Office Address</h3>
+          <address>
+            <strong>NexaDesk Solutions</strong><br />
+            85, East Muslim Street<br />
+            Natchiarkoil<br />
+            Kumbakonam, Tamil Nadu, India
+          </address>
+          <div class="meta">
+            <a href="tel:+919345348390"><svg class="icon" style="display:inline;width:18px;height:18px;vertical-align:-4px;color:var(--cyan-600)" aria-hidden="true"><use href="#i-phone"/></svg> Phone: +91 9345348390</a>
+            <a href="mailto:info-to-nexadesk@gmail.com"><svg class="icon" style="display:inline;width:18px;height:18px;vertical-align:-4px;color:var(--cyan-600)" aria-hidden="true"><use href="#i-mail"/></svg> info-to-nexadesk@gmail.com</a>
+            <span><svg class="icon" style="display:inline;width:18px;height:18px;vertical-align:-4px;color:var(--cyan-600)" aria-hidden="true"><use href="#i-clock"/></svg> Monday to Saturday, 9:00 AM to 7:00 PM IST</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section id="services" class="section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Our Services</span>
+          <h2>Everything your IT and office operations need</h2>
+          <p class="lead">From everyday support tickets to long-term infrastructure planning, we provide end-to-end coverage under one roof.</p>
+        </div>
+        <div class="grid grid-4" id="serviceGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= IT SOLUTIONS ================= -->
+    <section id="it-solutions">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">IT Solutions</span>
+          <h2>Practical solutions for reliable technology</h2>
+          <p class="lead">Designed around how your team actually works, with room to grow as your business does.</p>
+        </div>
+        <div class="grid grid-2" id="solutionGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= BUSINESS SUPPORT ================= -->
+    <section id="business-support" class="section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Business Support</span>
+          <h2>Support beyond the screen</h2>
+          <p class="lead">Documentation, reporting, procurement, and process improvement that keep your business moving smoothly.</p>
+        </div>
+        <div class="grid grid-4" id="businessGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= WHY CHOOSE US ================= -->
+    <section id="why-choose-us">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Why Choose Us</span>
+          <h2>Built on responsiveness, clarity, and trust</h2>
+          <p class="lead">We focus on outcomes your team can feel: less downtime, fewer surprises, and happier users.</p>
+        </div>
+        <div class="grid grid-3" id="whyGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= PROCESS ================= -->
+    <section id="process" class="section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Our Process</span>
+          <h2>A clear path from first call to ongoing care</h2>
+        </div>
+        <div class="process">
+          <div class="process-line" aria-hidden="true"></div>
+          <div class="grid grid-4 process-grid" id="processGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>Questions we hear often</h2>
+        </div>
+        <div class="faq" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ================= CAREERS ================= -->
+    <section id="careers" class="section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Careers</span>
+          <h2>Grow your career with NexaDesk</h2>
+          <p class="lead">We are always looking for curious, dependable people who enjoy helping others. The openings below are for demonstration purposes.</p>
+        </div>
+        <div class="grid grid-2" id="careerGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact">
+      <div class="container contact-wrap">
+        <div class="reveal">
+          <span class="eyebrow">Contact Us</span>
+          <h2>Let's talk about your IT needs</h2>
+          <p class="lead">Share a few details and our team will get back to you. You can also call us directly during working hours.</p>
+          <div class="contact-info">
+            <div class="info-item">
+              <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></div>
+              <div>
+                <strong>Address</strong>
+                <span>85, East Muslim Street, Natchiarkoil, Kumbakonam, Tamil Nadu, India</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></div>
+              <div>
+                <strong>Phone</strong>
+                <a href="tel:+919345348390">+91 9345348390</a>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></div>
+              <div>
+                <strong>Working Hours</strong>
+                <span>Monday to Saturday, 9:00 AM to 7:00 PM IST</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card reveal" data-delay="2">
+          <h3 style="font-size:1.4rem;">Send us a message</h3>
+          <p class="form-note" style="margin-bottom:22px;">Fields marked <span class="req">*</span> are required.</p>
+
+          <form id="contactForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Full name <span class="req">*</span></label>
+                <input id="name" name="name" type="text" autocomplete="name" aria-describedby="nameError" />
+                <div class="error" id="nameError" role="alert"></div>
+              </div>
+              <div class="field">
+                <label for="email">Email address <span class="req">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" aria-describedby="emailError" />
+                <div class="error" id="emailError" role="alert"></div>
+              </div>
+              <div class="field">
+                <label for="phone">Phone number</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 XXXXX XXXXX" aria-describedby="phoneError" />
+                <div class="error" id="phoneError" role="alert"></div>
+              </div>
+              <div class="field">
+                <label for="service">Service needed <span class="req">*</span></label>
+                <select id="service" name="service" aria-describedby="serviceError">
+                  <option value="">Select a service</option>
+                  <option>IT Support</option>
+                  <option>Help Desk</option>
+                  <option>Service Desk</option>
+                  <option>Hardware &amp; Software Support</option>
+                  <option>IT Infrastructure</option>
+                  <option>Office Administration</option>
+                  <option>Business Support</option>
+                  <option>IT Asset Management</option>
+                  <option>Careers / Other</option>
+                </select>
+                <div class="error" id="serviceError" role="alert"></div>
+              </div>
+              <div class="field full">
+                <label for="message">Message <span class="req">*</span></label>
+                <textarea id="message" name="message" aria-describedby="messageError" placeholder="Tell us a little about your team and what you need help with."></textarea>
+                <div class="error" id="messageError" role="alert"></div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-navy">Send Message <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <p class="form-note">This is a demo form. Nothing is sent to a server.</p>
+            </div>
+          </form>
+
+          <div class="success-box" id="successBox" role="status" aria-live="polite">
+            <strong>Demo submission successful</strong>
+            <p>Thank you for trying the NexaDesk demo form. In a live website this message would reach our team. No data was sent or stored.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home" style="color:#fff;">
+            <svg class="brand-logo" viewBox="0 0 36 36" aria-hidden="true">
+              <rect width="36" height="36" rx="10" fill="#22d3ee"/>
+              <path d="M11 27V9l14 18V9" fill="none" stroke="#0a1f44" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>NexaDesk<span style="color:#22d3ee;"> Solutions</span></div>
+          </a>
+          <p>Smarter IT. Calmer Operations. Responsive support and business services for teams in Kumbakonam and beyond.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#it-solutions">IT Solutions</a></li>
+            <li><a href="#business-support">Business Support</a></li>
+            <li><a href="#careers">Careers</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">IT Support</a></li>
+            <li><a href="#services">Help Desk &amp; Service Desk</a></li>
+            <li><a href="#services">Hardware &amp; Software</a></li>
+            <li><a href="#services">IT Infrastructure</a></li>
+            <li><a href="#services">IT Asset Management</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <address>
+            85, East Muslim Street<br />
+            Natchiarkoil, Kumbakonam<br />
+            Tamil Nadu, India<br />
+            <a href="tel:+919345348390">+91 9345348390</a><br />
+            <a href="mailto:hello@nexadesk-demo.example">hello@nexadesk-demo.example</a>
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> NexaDesk Solutions. All rights reserved.</span>
+        <span class="demo-badge">Fictional demo company for showcase purposes</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">
+    <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>
+  </button>
+
+  <script>
+    (function () {
+      /* ---------- Data ---------- */
+      var services = [
+        { icon: 'i-headset', title: 'IT Support', text: 'Fast, friendly help for everyday technology issues, from login problems to software questions.' },
+        { icon: 'i-message', title: 'Help Desk', text: 'A single point of contact with ticket tracking, clear priorities, and proactive status updates.' },
+        { icon: 'i-layers', title: 'Service Desk', text: 'Structured service management for requests, incidents, and changes, aligned with ITIL-style practices.' },
+        { icon: 'i-cpu', title: 'Hardware & Software Support', text: 'Device setup, repair coordination, installation, licensing, patching, and app troubleshooting.' },
+        { icon: 'i-network', title: 'IT Infrastructure', text: 'Network design, Wi-Fi, servers, backups, and monitoring that keep your office connected and protected.' },
+        { icon: 'i-building', title: 'Office Administration', text: 'Vendor coordination, staff onboarding and offboarding, and day-to-day office operations handled with care.' },
+        { icon: 'i-briefcase', title: 'Business Support', text: 'Process support, documentation, and reporting that bring more clarity and less friction to growing teams.' },
+        { icon: 'i-box', title: 'IT Asset Management', text: 'Track hardware and software from purchase to retirement, with accurate records and license tracking.' }
+      ];
+
+      var solutions = [
+        { title: 'Managed IT Support', text: 'A dedicated support desk that handles routine issues, escalations, and user training on a predictable schedule.', points: ['Monthly health checks', 'User onboarding support', 'Priority escalation path'] },
+        { title: 'Network & Infrastructure', text: 'Reliable office networks designed for current needs and room to grow, with security built into every layer.', points: ['Structured LAN and Wi-Fi', 'Server and storage care', 'Backup verification'] },
+        { title: 'Asset Lifecycle Management', text: 'Know exactly what you own, where it sits, who uses it, and when it should be renewed or retired.', points: ['Hardware inventory', 'Software license tracking', 'Renewal and retirement planning'] },
+        { title: 'Security & Access Hygiene', text: 'Practical safeguards for passwords, accounts, devices, and updates that reduce everyday risk.', points: ['Account access reviews', 'Patch management', 'Staff security awareness'] }
+      ];
+
+      var businessItems = [
+        { title: 'Documentation & SOPs', text: 'Clear, reusable guides for recurring tasks so knowledge stays with the business, not with individuals.' },
+        { title: 'Reporting & Dashboards', text: 'Simple monthly reports on tickets, assets, and service levels that help leaders make informed decisions.' },
+        { title: 'Vendor & Procurement', text: 'We handle quotes, purchase follow-ups, and vendor communication so your team can focus on core work.' },
+        { title: 'Process Improvement', text: 'Review how work flows today, identify bottlenecks, and roll out changes that teams actually adopt.' }
+      ];
+
+      var whyItems = [
+        { icon: 'i-zap', title: 'Responsive Engineers', text: 'Quick acknowledgement and clear next steps, so issues never sit unnoticed.' },
+        { icon: 'i-eye', title: 'Transparent Ticketing', text: 'Every request is tracked from open to close, with updates you can actually follow.' },
+        { icon: 'i-map', title: 'Local Presence', text: 'Based in Kumbakonam, we understand regional business needs and can respond on-site.' },
+        { icon: 'i-shield', title: 'Security-First Approach', text: 'Access controls, updates, and backups are part of the baseline, not an afterthought.' },
+        { icon: 'i-sliders', title: 'Flexible Plans', text: 'Choose support for only what you need today and scale as your team grows.' },
+        { icon: 'i-target', title: 'Outcome Focus', text: 'We measure success by reduced downtime and happier users, not by ticket counts alone.' }
+      ];
+
+      var steps = [
+        { n: '01', title: 'Discover', text: 'We learn about your team, systems, and pain points through a short review and conversation.' },
+        { n: '02', title: 'Design', text: 'We propose a tailored service plan with clear scope, response expectations, and pricing (demo).' },
+        { n: '03', title: 'Deliver', text: 'Our team onboards your users, sets up the service desk, and begins supporting day to day.' },
+        { n: '04', title: 'Improve', text: 'We review reports regularly, refine processes, and plan upgrades before problems appear.' }
+      ];
+
+      var faqs = [
+        { q: 'What areas of IT do you support?', a: 'We support end-user IT, help desk and service desk operations, hardware and software, office networks and infrastructure, IT asset management, and day-to-day business support.' },
+        { q: 'What are your working hours?', a: 'Our demo schedule is Monday to Saturday, 9:00 AM to 7:00 PM IST. Out-of-hours coverage can be included in custom plans.' },
+        { q: 'Do you support small offices as well as larger teams?', a: 'Yes. We design plans for small offices, growing startups, and multi-location organisations, scaling support as your needs change.' },
+        { q: 'How do I raise a support request?', a: 'Call +91 9345348390 or use the contact form on this page. Each request receives a tracking reference so you can follow its progress.' },
+        { q: 'Can you manage existing vendors and licenses?', a: 'Yes. We can coordinate with your current vendors, maintain license records, and remind you well before renewals are due.' },
+        { q: 'Is this a real company?', a: 'No. NexaDesk Solutions is a fictional demo company created to showcase a professional corporate website. Contact details are for demonstration purposes.' }
+      ];
+
+      var roles = [
+        { title: 'Help Desk Technician', type: 'Full-time', summary: 'Handle user requests, resolve common issues, and keep customers informed throughout.' },
+        { title: 'Network Support Engineer', type: 'Full-time', summary: 'Install, configure, and maintain office networks, Wi-Fi, and basic server environments.' },
+        { title: 'Office Administration Executive', type: 'Full-time', summary: 'Coordinate vendors, maintain office records, and support onboarding for client teams.' },
+        { title: 'IT Asset Coordinator', type: 'Part-time', summary: 'Maintain asset registers, track licenses, and assist with lifecycle reporting.' }
+      ];
+
+      /* ---------- Helpers ---------- */
+      function icon(id, cls) {
+        return '<svg class="' + (cls || 'icon') + '" aria-hidden="true"><use href="#' + id + '"/></svg>';
+      }
+      function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+      function setHTML(id, html) { document.getElementById(id).innerHTML = html; }
+
+      /* ---------- Render sections ---------- */
+      setHTML('serviceGrid', services.map(function (s, i) {
+        return '<article class="card service-card reveal" data-delay="' + (i % 4) + '">' +
+          '<div class="icon-badge">' + icon(s.icon) + '</div>' +
+          '<h3>' + esc(s.title) + '</h3>' +
+          '<p>' + esc(s.text) + '</p>' +
+          '<a class="more" href="#contact">Enquire &rarr;</a></article>';
+      }).join(''));
+
+      setHTML('solutionGrid', solutions.map(function (s, i) {
+        return '<article class="card reveal" data-delay="' + (i % 2) + '">' +
+          '<h3>' + esc(s.title) + '</h3>' +
+          '<p>' + esc(s.text) + '</p>' +
+          '<ul class="checklist">' + s.points.map(function (p) {
+            return '<li>' + icon('i-check') + '<span>' + esc(p) + '</span></li>';
+          }).join('') + '</ul></article>';
+      }).join(''));
+
+      setHTML('businessGrid', businessItems.map(function (b, i) {
+        return '<article class="card business-card reveal" data-delay="' + i + '">' +
+          '<h3>' + esc(b.title) + '</h3><p>' + esc(b.text) + '</p></article>';
+      }).join(''));
+
+      setHTML('whyGrid', whyItems.map(function (w, i) {
+        return '<article class="card why-card reveal" data-delay="' + (i % 3) + '">' +
+          '<div class="icon-badge">' + icon(w.icon) + '</div>' +
+          '<h3>' + esc(w.title) + '</h3><p>' + esc(w.text) + '</p></article>';
+      }).join(''));
+
+      setHTML('processGrid', steps.map(function (s, i) {
+        return '<div class="step reveal" data-delay="' + i + '">' +
+          '<div class="step-num">' + s.n + '</div>' +
+          '<h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p></div>';
+      }).join(''));
+
+      setHTML('faqList', faqs.map(function (f, i) {
+        return '<details class="reveal"' + (i === 0 ? ' open' : '') + '>' +
+          '<summary>' + esc(f.q) + icon('i-chevron', 'icon chev') + '</summary>' +
+          '<p class="answer">' + esc(f.a) + '</p></details>';
+      }).join(''));
+
+      setHTML('careerGrid', roles.map(function (r, i) {
+        return '<article class="card job reveal" data-delay="' + (i % 2) + '">' +
+          '<h3>' + esc(r.title) + '</h3>' +
+          '<div class="job-meta"><span class="pill">' + esc(r.type) + '</span>' +
+          '<span class="pill cyan">Kumbakonam, Tamil Nadu</span></div>' +
+          '<p>' + esc(r.summary) + '</p>' +
+          '<a class="btn btn-cyan-outline" href="#contact">Apply via contact form</a></article>';
+      }).join(''));
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      /* ---------- Mobile menu ---------- */
+      var toggle = document.getElementById('menuToggle');
+      var nav = document.getElementById('primaryNav');
+
+      function setMenu(open) {
+        nav.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close main menu' : 'Open main menu');
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      toggle.addEventListener('click', function () {
+        setMenu(!nav.classList.contains('open'));
+      });
+      nav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { setMenu(false); });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && nav.classList.contains('open')) {
+          setMenu(false);
+          toggle.focus();
+        }
+      });
+
+      /* ---------- Header state, back-to-top, active link ---------- */
+      var header = document.getElementById('siteHeader');
+      var toTop = document.getElementById('toTop');
+
+      function onScroll() {
+        var y = window.scrollY;
+        header.classList.toggle('scrolled', y > 40);
+        toTop.classList.toggle('show', y > 600);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      toTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      var navLinks = nav.querySelectorAll('a[href^="#"]:not(.nav-cta)');
+      if ('IntersectionObserver' in window) {
+        var sectionObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              navLinks.forEach(function (l) {
+                l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id);
+              });
+            }
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        document.querySelectorAll('main section[id]').forEach(function (s) { sectionObserver.observe(s); });
+      }
+
+      /* ---------- Reveal on scroll ---------- */
+      var reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var revealObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach(function (el) { revealObserver.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      /* ---------- Contact form validation (demo only) ---------- */
+      var form = document.getElementById('contactForm');
+      var successBox = document.getElementById('successBox');
+
+      var rules = {
+        name: {
+          validate: function (v) {
+            if (!v.trim()) return 'Please enter your full name.';
+            if (v.trim().length < 2) return 'Name must be at least 2 characters.';
+            if (!/^[A-Za-z .'-]+$/.test(v.trim())) return 'Name can contain letters, spaces, and . \' - only.';
+            return '';
+          }
+        },
+        email: {
+          validate: function (v) {
+            if (!v.trim()) return 'Please enter your email address.';
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())) return 'Please enter a valid email address.';
+            return '';
+          }
+        },
+        phone: {
+          validate: function (v) {
+            if (!v.trim()) return '';
+            var digits = v.replace(/\D/g, '');
+            if (!/^\+?[0-9\s()-]+$/.test(v.trim())) return 'Phone can contain digits, spaces, +, and brackets only.';
+            if (digits.length < 10 || digits.length > 13) return 'Please enter a valid phone number (10 digits).';
+            return '';
+          }
+        },
+        service: {
+          validate: function (v) {
+            return v ? '' : 'Please choose the service you need.';
+          }
+        },
+        message: {
+          validate: function (v) {
+            if (!v.trim()) return 'Please write a short message.';
+            if (v.trim().length < 15) return 'Message should be at least 15 characters.';
+            if (v.trim().length > 1000) return 'Message must be 1000 characters or fewer.';
+            return '';
+          }
+        }
+      };
+
+      function showError(name, msg) {
+        var input = form.elements[name];
+        var err = document.getElementById(name + 'Error');
+        err.textContent = msg;
+        input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      }
+
+      Object.keys(rules).forEach(function (name) {
+        var input = form.elements[name];
+        input.addEventListener('blur', function () {
+          showError(name, rules[name].validate(input.value));
+        });
+        input.addEventListener('input', function () {
+          if (input.getAttribute('aria-invalid') === 'true') {
+            showError(name, rules[name].validate(input.value));
+          }
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        successBox.classList.remove('show');
+
+        var firstInvalid = null;
+        var valid = true;
+
+        Object.keys(rules).forEach(function (name) {
+          var msg = rules[name].validate(form.elements[name].value);
+          showError(name, msg);
+          if (msg) {
+            valid = false;
+            if (!firstInvalid) firstInvalid = form.elements[name];
+          }
+        });
+
+        if (!valid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        form.reset();
+        Object.keys(rules).forEach(function (name) {
+          showError(name, '');
+        });
+        successBox.classList.add('show');
+        successBox.setAttribute('tabindex', '-1');
+        successBox.focus({ preventScroll: true });
+        successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    })();
+  </script>
+</body>
+</html>
